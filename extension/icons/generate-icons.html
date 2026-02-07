@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Career OS Extension Icons</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background: #f5f5f5;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    canvas {
+      border: 1px solid #ddd;
+      margin: 10px;
+    }
+    button {
+      background: #0f172a;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 5px;
+    }
+    button:hover {
+      background: #1e293b;
+    }
+    .instructions {
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Career OS Extension Icons</h1>
+    <div class="instructions">
+      <p><strong>Instructions:</strong></p>
+      <ol>
+        <li>Click each "Download" button below</li>
+        <li>Save the files as icon16.png, icon48.png, and icon128.png</li>
+        <li>Place them in the extension/icons/ folder</li>
+      </ol>
+    </div>
+
+    <div>
+      <h3>16x16 Icon</h3>
+      <canvas id="icon16" width="16" height="16"></canvas><br>
+      <button onclick="downloadIcon('icon16', 'icon16.png')">Download icon16.png</button>
+    </div>
+
+    <div>
+      <h3>48x48 Icon</h3>
+      <canvas id="icon48" width="48" height="48"></canvas><br>
+      <button onclick="downloadIcon('icon48', 'icon48.png')">Download icon48.png</button>
+    </div>
+
+    <div>
+      <h3>128x128 Icon</h3>
+      <canvas id="icon128" width="128" height="128"></canvas><br>
+      <button onclick="downloadIcon('icon128', 'icon128.png')">Download icon128.png</button>
+    </div>
+  </div>
+
+  <script>
+    function drawIcon(canvasId, size) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.strokeStyle = '#fbbf24';
+      ctx.fillStyle = '#fbbf24';
+      ctx.lineWidth = size / 16;
+
+      const centerX = size / 2;
+      const centerY = size / 2;
+      const boltSize = size * 0.6;
+
+      ctx.beginPath();
+      ctx.moveTo(centerX + boltSize * 0.1, centerY - boltSize * 0.4);
+      ctx.lineTo(centerX - boltSize * 0.2, centerY);
+      ctx.lineTo(centerX + boltSize * 0.05, centerY + boltSize * 0.05);
+      ctx.lineTo(centerX - boltSize * 0.1, centerY + boltSize * 0.4);
+      ctx.lineTo(centerX + boltSize * 0.2, centerY);
+      ctx.lineTo(centerX - boltSize * 0.05, centerY - boltSize * 0.05);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function downloadIcon(canvasId, filename) {
+      const canvas = document.getElementById(canvasId);
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    drawIcon('icon16', 16);
+    drawIcon('icon48', 48);
+    drawIcon('icon128', 128);
+  </script>
+</body>
+</html>
